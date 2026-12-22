@@ -1,0 +1,3 @@
+# The collector itself uses only the standard library, except for one library
+# that knows how to read the Indeed and Glassdoor search pages.
+python-jobspy>=1.5.0

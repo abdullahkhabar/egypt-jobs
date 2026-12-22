@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فهرس وظائف مصر — Egypt Jobs Index</title>
+  <meta name="description" content="وظائف مصرية مجمّعة كل يوم من Indeed وGlassdoor وAmazon وtalabat وغيرها، في صفحة واحدة قابلة للبحث والتصفية.">
+  <meta property="og:title" content="فهرس وظائف مصر — Egypt Jobs Index">
+  <meta property="og:description" content="كل إعلانات الوظائف المصرية في مكان واحد، تتحدث كل يوم.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1b2a'/%3E%3Cpath d='M9 22V10h3.2v9.2H23V22z' fill='%23c9a227'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h12M3 17h7"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brand">فهرس وظائف مصر</strong>
+          <small data-i18n="brandSub">Egypt Jobs Index</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="updated" id="updatedBadge" hidden></span>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+          <span data-lang-label>EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow" data-i18n="eyebrow">بيانات مجمّعة من إعلانات الوظائف العامة</p>
+        <h1 data-i18n="heroTitle">كل وظائف مصر في صفحة واحدة</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          إعلانات مجمّعة تلقائياً كل يوم من Indeed وGlassdoor وAmazon وtalabat وغيرها،
+          مع فلترة حسب المدينة والتخصص والمستوى، ولينك مباشر لكل إعلان أصلي.
+        </p>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="ابحث بالمسمى الوظيفي أو الشركة أو المهارة…" data-i18n-placeholder="searchPlaceholder">
+          <button id="clearSearch" class="search-clear" type="button" aria-label="Clear" hidden>&times;</button>
+        </div>
+
+        <dl class="hero-stats" id="heroStats">
+          <div><dt data-i18n="statTotal">إعلان</dt><dd id="statTotal">—</dd></div>
+          <div><dt data-i18n="statNew">جديد اليوم</dt><dd id="statNew">—</dd></div>
+          <div><dt data-i18n="statSources">مصدر</dt><dd id="statSources">—</dd></div>
+          <div><dt data-i18n="statUpdated">آخر تحديث</dt><dd id="statUpdated">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div class="wrap">
+        <div class="filter-row">
+          <label class="field">
+            <span data-i18n="filterCity">المدينة</span>
+            <select id="filterCity"><option value="" data-i18n="all">الكل</option></select>
+          </label>
+          <label class="field">
+            <span data-i18n="filterCategory">التخصص</span>
+            <select id="filterCategory"><option value="" data-i18n="all">الكل</option></select>
+          </label>
+          <label class="field">
+            <span data-i18n="filterSeniority">المستوى</span>
+            <select id="filterSeniority"><option value="" data-i18n="all">الكل</option></select>
+          </label>
+          <label class="field">
+            <span data-i18n="filterSource">المصدر</span>
+            <select id="filterSource"><option value="" data-i18n="all">الكل</option></select>
+          </label>
+          <label class="field">
+            <span data-i18n="filterSort">الترتيب</span>
+            <select id="filterSort">
+              <option value="newest" data-i18n="sortNewest">الأحدث</option>
+              <option value="oldest" data-i18n="sortOldest">الأقدم</option>
+              <option value="company" data-i18n="sortCompany">الشركة</option>
+            </select>
+          </label>
+          <button class="reset" id="resetFilters" type="button" data-i18n="reset">مسح الفلاتر</button>
+        </div>
+        <div class="chips" id="arrangementChips" role="group" aria-label="Work arrangement">
+          <button class="chip is-active" data-arrangement="" type="button" data-i18n="arrAll">الكل</button>
+          <button class="chip" data-arrangement="onsite" type="button" data-i18n="arrOnsite">حضوري</button>
+          <button class="chip" data-arrangement="hybrid" type="button" data-i18n="arrHybrid">هجين</button>
+          <button class="chip" data-arrangement="remote" type="button" data-i18n="arrRemote">عن بعد</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results wrap">
+      <div class="results-head">
+        <h2 id="resultsTitle">—</h2>
+        <p id="resultsHint" class="muted"></p>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>
+        <p data-i18n="emptyTitle">مفيش نتائج بالفلاتر دي</p>
+        <button id="emptyReset" class="reset" type="button" data-i18n="reset">مسح الفلاتر</button>
+      </div>
+      <div class="more">
+        <button id="loadMore" class="btn-more" type="button" hidden data-i18n="loadMore">عرض المزيد</button>
+      </div>
+    </section>
+
+    <section class="sources wrap">
+      <h2 data-i18n="sourcesTitle">المصادر</h2>
+      <p class="muted" data-i18n="sourcesSub">عدد الإعلانات المسحوبة من كل مصدر في آخر تحديث، وحالة الاتصال.</p>
+      <div class="table-scroll">
+        <table class="source-table">
+          <thead>
+            <tr>
+              <th data-i18n="thSource">المصدر</th>
+              <th data-i18n="thCount">إعلانات</th>
+              <th data-i18n="thStatus">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="sourceRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="about wrap">
+      <h2 data-i18n="aboutTitle">إزاي الصفحة دي بتشتغل</h2>
+      <div class="about-grid">
+        <div>
+          <h3 data-i18n="aboutHowTitle">التجميع</h3>
+          <p data-i18n="aboutHow">سكريبت بايثون بيشتغل كل يوم عبر GitHub Actions، بيسحب الإعلانات من المصادر، بيوحّد الحقول (المدينة، المستوى، المهارات، طريقة العمل) وبيحفظها في ملف JSON واحد. مفيش سيرفر شغال طول الوقت.</p>
+        </div>
+        <div>
+          <h3 data-i18n="aboutWhatTitle">اللي بيظهر</h3>
+          <p data-i18n="aboutWhat">الإعلانات اللي بتظهر هي إعلانات الشركات نفسها على المصادر العامة. الصفحة دي بتجمّعها وبتنظّمها، والتقديم دايماً على الإعلان الأصلي.</p>
+        </div>
+        <div>
+          <h3 data-i18n="aboutLimitTitle">حدود البيانات</h3>
+          <p data-i18n="aboutLimit">الأرقام دي بتتحسب على الإعلانات المتاحة في وقت التجميع، مش على سوق العمل كله. لو مصدر وقع، بيظهر بحالة فشل في جدول المصادر وبيفضل آخر إعلاناته في الصفحة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><span data-i18n="footerBuilt">صفحة مبنية بواسطة</span> <a href="https://github.com/abdullahkhabar" target="_blank" rel="noopener">Abdullah Khabar</a></p>
+      <p class="muted" data-i18n="footerNote">البيانات ملك أصحابها. التقديم بيتم على الموقع الأصلي.</p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

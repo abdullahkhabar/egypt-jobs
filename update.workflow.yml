@@ -1,0 +1,50 @@
+# Fallback copy of .github/workflows/update.yml
+# GitHub's web uploader can skip hidden folders: if the .github folder did not
+# arrive, create the file .github/workflows/update.yml on GitHub and paste this.
+
+name: Refresh job listings
+
+on:
+  schedule:
+    # 03:30 UTC every day = 05:30 in Cairo
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the collector
+        run: pip install -r requirements.txt
+
+      - name: Collect listings
+        run: python scraper/collect.py
+
+      - name: Commit the refreshed dataset
+        run: |
+          git config user.name "jobs-index-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/jobs.json
+          if git diff --cached --quiet; then
+            echo "No change in the dataset, nothing to commit."
+          else
+            git commit -m "chore: refresh job listings $(date -u +%Y-%m-%d)"
+            git push
+          fi
